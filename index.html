@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>sidenotes test</title>
+    <meta name="description" content="a one-page test that sidenotes comments and hidelists moderation work on a site built on imd." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="sidenotes test" />
+    <meta property="og:description" content="a one-page test that sidenotes comments and hidelists moderation work on a site built on imd." />
+    <meta property="og:image" content="./og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <!--
+      Owner setting: the address the first thread is about. Leave content empty to use the address
+      the page is served from (for example https://name.imd.site). Set it, lowercase with no
+      trailing slash, to pin one address for every gateway the site is reached through.
+    -->
+    <meta name="sidenotes-site" content="" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <!-- Copied unedited from hidelists.imd.site and sidenotes.imd.site; sha-256 in README.md. -->
+    <script src="./hidelists.js" data-lists="b9c08bf8-dc01-4140-b2ce-554b816e095a, 88b52f3c-9b7d-4310-acd2-7534595882dc"></script>
+    <script type="module" src="./src/main.ts"></script>
+    <script src="./sidenotes.js" defer></script>
+  </head>
+  <body>
+    <main id="main" class="page">
+      <header class="intro">
+        <h1>sidenotes test</h1>
+        <p class="lede">
+          this page checks that comments from
+          <a href="https://sidenotes.imd.site">sidenotes.imd.site</a> and moderation from
+          <a href="https://hidelists.imd.site">hidelists.imd.site</a> work on a site built on imd.
+        </p>
+      </header>
+
+      <section class="thread" aria-labelledby="site-h">
+        <h2 id="site-h">notes about this site</h2>
+        <p class="about">
+          the thread about <code id="site-target" class="target">this page’s address</code>.
+          posting a note is an ethereum transaction, so it needs a wallet in your browser and pays a
+          network fee.
+        </p>
+        <div id="site-thread" data-name="this site" data-theme="light" data-font="inherit">
+          <p class="wait" role="status">reading notes from ethereum…</p>
+        </div>
+      </section>
+
+      <section class="thread" aria-labelledby="elsewhere-h">
+        <h2 id="elsewhere-h">notes from elsewhere</h2>
+        <p class="about">
+          the thread about the sidenotes contract,
+          <a class="target" href="https://etherscan.io/address/0x6225e2eacdf209fa4c28c14e645135176b805898">0x6225e2eacdf209fa4c28c14e645135176b805898</a>
+          on ethereum. its notes were written on other sites.
+        </p>
+        <div
+          id="elsewhere-thread"
+          data-sidenotes="eip155:1:0x6225e2eacdf209fa4c28c14e645135176b805898"
+          data-name="sidenotes"
+          data-theme="light"
+          data-font="inherit"
+        >
+          <p class="wait" role="status">reading notes from ethereum…</p>
+        </div>
+      </section>
+
+      <section class="moderation" aria-labelledby="mod-h">
+        <h2 id="mod-h">moderation</h2>
+        <p>
+          both threads follow the hide lists
+          <a href="https://explorer.imd.fun/heartbeats/b9c08bf8-dc01-4140-b2ce-554b816e095a">general</a> and
+          <a href="https://explorer.imd.fun/heartbeats/88b52f3c-9b7d-4310-acd2-7534595882dc">trial</a>.
+          a note either list hides is not shown. under each thread, a line says how many were hidden
+          and why, and how many runs each list has left.
+        </p>
+      </section>
+
+      <noscript>
+        <p class="note">the threads need javascript. the notes are public events on the sidenotes contract.</p>
+      </noscript>
+    </main>
+  </body>
+</html>
